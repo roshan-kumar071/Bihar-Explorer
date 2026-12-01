@@ -1820,3 +1820,22 @@ video {
         padding: 25px;
     }
 }
+
+#biharMap {
+    width: 100%;
+    height: 450px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #ddd;
+    z-index: 1;
+}
+
+#bihar-map {
+    scroll-margin-top: 90px;
+}
+
+@media (max-width: 768px) {
+    #biharMap {
+        height: 350px;
+    }
+}

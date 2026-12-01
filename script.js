@@ -447,3 +447,50 @@ if (cultureModal) {
   });
 
 }
+
+const mapElement = document.getElementById("biharMap");
+
+if (mapElement && typeof L !== "undefined") {
+
+    const biharMap = L.map("biharMap").setView([25.8, 85.3], 7);
+
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    }).addTo(biharMap);
+
+    const destinations = [
+        {
+            name: "Bodh Gaya",
+            coordinates: [24.695, 84.991],
+            description: "A famous Buddhist pilgrimage destination, home to the Mahabodhi Temple."
+        },
+        {
+            name: "Nalanda",
+            coordinates: [25.136, 85.443],
+            description: "Known for the ancient Nalanda University and its historic ruins."
+        },
+        {
+            name: "Rajgir",
+            coordinates: [25.028, 85.42],
+            description: "A historic destination surrounded by scenic hills."
+        },
+        {
+            name: "Vaishali",
+            coordinates: [25.99, 85.13],
+            description: "An important ancient historical and archaeological site."
+        },
+        {
+            name: "Patna",
+            coordinates: [25.594, 85.137],
+            description: "The capital city of Bihar, rich in history and culture."
+        }
+    ];
+    destinations.forEach(destination => {
+        L.marker(destination.coordinates)
+            .addTo(biharMap)
+            .bindPopup(`
+                <h3>${destination.name}</h3>
+                <p>${destination.description}</p>
+            `);
+    });
+}

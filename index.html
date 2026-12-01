@@ -8,6 +8,7 @@
     content="Bihar Explorer — an interactive multimedia guide to the heritage, culture and destinations of Bihar.">
   <title>Bihar Explorer | Discover Bihar</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 
 <body>
@@ -91,13 +92,23 @@
   
       </div>
     </section>
-
+    
     <section class="intro-strip">
       <p data-i18n="introStrip">From the birthplace of knowledge to landscapes rich with stories — Bihar welcomes you.
       </p>
       <span>✳</span><span>DISCOVER • EXPERIENCE • REMEMBER</span>
     </section>
-
+    
+    <section class="section content-section" id="bihar-map">
+      <div class="section-heading">
+        <span class="eyebrow">EXPLORE BIHAR</span>
+        <h2>Interactive Map of Bihar</h2>
+        <p>Discover the famous destinations of Bihar on the map.</p>
+      </div>
+    
+      <div id="biharMap"></div>
+    </section>
+    
     <section class="section content-section" id="destinations">
       <div class="section-heading">
         <div>
@@ -442,6 +453,7 @@
 
   </div>
 </div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
