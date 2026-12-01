@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Bihar Explorer — an interactive multimedia guide to the heritage, culture and destinations of Bihar.">
+  <title>Bihar Explorer | Discover Bihar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="site-header" id="top">
+    <a class="brand" href="#home" aria-label="Bihar Explorer home">
+      <span class="brand-mark">BE</span><span>Bihar<span class="brand-light">Explorer</span></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a href="#home" data-i18n="navHome">Home</a>
+      <a href="#destinations" data-i18n="navPlaces">Destinations</a>
+      <a href="#culture" data-i18n="navCulture">Culture</a>
+      <a href="#gallery" data-i18n="navGallery">Gallery</a>
+      <a href="#media" data-i18n="navMedia">Media</a>
+      <a href="#quiz" data-i18n="navQuiz">Quiz</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="themeToggle" title="Toggle dark mode" aria-label="Toggle dark mode">☾</button>
+      <button class="icon-btn" id="fontDown" title="Decrease text size" aria-label="Decrease text size">A−</button>
+      <button class="icon-btn" id="fontUp" title="Increase text size" aria-label="Increase text size">A+</button>
+      <select id="languageSelect" class="language-select" aria-label="Choose language">
+        <option value="en">EN</option>
+        <option value="hi">हिंदी</option>
+      </select>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="heroEyebrow">A JOURNEY THROUGH THE HEART OF
+            INDIA</span></p>
+        <h1 data-i18n="heroTitle">Discover the soul<br><em>of Bihar.</em></h1>
+        <p class="hero-description" data-i18n="heroDescription">Explore ancient wisdom, remarkable places and living
+          traditions through an interactive multimedia journey.</p>
+        <div class="hero-buttons">
+          <a class="button button-primary" href="#destinations" data-i18n="exploreButton">Explore destinations
+            <span>↗</span></a>
+          <a class="text-link" href="#culture" data-i18n="discoverCulture">Discover our culture</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>2,500+</strong><span data-i18n="yearsHistory">years of history</span></div>
+          <div><strong>38</strong><span data-i18n="districts">districts</span></div>
+          <div><strong>∞</strong><span data-i18n="stories">stories to discover</span></div>
+        </div>
+      </div>
+  
+      <div class="hero-art hero-slideshow">
+  
+        <img class="hero-slide-photo" id="heroSlidePhoto" src="images/bodh-gaya.jpg"
+          alt="Mahabodhi Temple at Bodh Gaya, Bihar">
+  
+        <div class="hero-slide-shade"></div>
+  
+        <div class="hero-slide-caption">
+          <span class="hero-slide-kicker">DISCOVER BIHAR</span>
+          <h2 id="heroSlideName">Bodh Gaya</h2>
+          <p id="heroSlideSubtitle">The land of enlightenment</p>
+        </div>
+  
+        <div class="hero-slide-controls">
+  
+          <button class="hero-slide-arrow" id="heroSlidePrev" type="button" aria-label="Previous destination">
+            &#8592;
+          </button>
+  
+          <div class="hero-slide-dots">
+            <button class="hero-slide-dot active" data-hero-slide="0"></button>
+            <button class="hero-slide-dot" data-hero-slide="1"></button>
+            <button class="hero-slide-dot" data-hero-slide="2"></button>
+            <button class="hero-slide-dot" data-hero-slide="3"></button>
+          </div>
+  
+          <button class="hero-slide-arrow" id="heroSlideNext" type="button" aria-label="Next destination">
+            &#8594;
+          </button>
+  
+        </div>
+  
+        <span class="hero-slide-counter" id="heroSlideCounter">01 / 04</span>
+  
+      </div>
+    </section>
+
+    <section class="intro-strip">
+      <p data-i18n="introStrip">From the birthplace of knowledge to landscapes rich with stories — Bihar welcomes you.
+      </p>
+      <span>✳</span><span>DISCOVER • EXPERIENCE • REMEMBER</span>
+    </section>
+
+    <section class="section content-section" id="destinations">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">01 / EXPLORE</p>
+          <h2 data-i18n="placesTitle">Places with a <em>story.</em></h2>
+        </div>
+        <p class="section-note" data-i18n="placesNote">Search and filter a few remarkable destinations across Bihar.</p>
+      </div>
+      <div class="search-tools">
+        <label class="search-box"><span>⌕</span><input id="destinationSearch" type="search"
+            placeholder="Search destinations..." aria-label="Search destinations"></label>
+        <div class="filter-group" id="filterGroup" aria-label="Filter destinations">
+          <button class="filter-btn active" data-filter="all">All places</button>
+          <button class="filter-btn" data-filter="heritage">Heritage</button>
+          <button class="filter-btn" data-filter="nature">Nature</button>
+          <button class="filter-btn" data-filter="spiritual">Spiritual</button>
+        </div>
+      </div>
+      <div class="destination-grid" id="destinationGrid">
+        <article class="destination-card" data-category="spiritual" data-search="bodh gaya mahabodhi temple buddhism">
+          <div class="destination-art art-bodh">
+            <img class="destination-photo" src="images/bodh-gaya.jpg" alt="Mahabodhi Temple at Bodh Gaya, Bihar">
+      
+            <span class="art-number">01</span>
+            <span class="art-caption">THE PATH TO ENLIGHTENMENT</span>
+          </div>
+          <div class="card-copy">
+            <p class="card-kicker">GAYA DISTRICT · SPIRITUAL</p>
+            <h3>Bodh Gaya</h3>
+            <p>A globally respected Buddhist pilgrimage site associated with the enlightenment of Gautama Buddha.</p>
+            <button class="read-more" data-place="bodh" data-i18n="readMore">Discover place ↗</button>
+          </div>
+        </article>
+        <article class="destination-card" data-category="heritage"
+          data-search="nalanda ancient university ruins learning history">
+          <div class="destination-art art-nalanda">
+            <img class="destination-photo" src="images/nalanda.jpg" alt="Ancient Nalanda University ruins in Bihar">
+      
+            <span class="art-number">02</span>
+            <span class="art-caption">A LEGACY OF LEARNING</span>
+          </div>
+          <div class="card-copy">
+            <p class="card-kicker">NALANDA DISTRICT · HERITAGE</p>
+            <h3>Nalanda</h3>
+            <p>Explore the remains of an ancient centre of learning that attracted students from many regions.</p>
+            <button class="read-more" data-place="nalanda" data-i18n="readMore">Discover place ↗</button>
+          </div>
+        </article>
+        <article class="destination-card" data-category="nature" data-search="rajgir hills glass bridge nature">
+          <div class="destination-art art-rajgir">
+            <img class="destination-photo" src="images/rajgir.jpg" alt="Scenic hills of Rajgir, Bihar">
+        
+            <span class="art-number">03</span>
+            <span class="art-caption">HILLS & HORIZONS</span>
+          </div>
+          <div class="card-copy">
+            <p class="card-kicker">NALANDA DISTRICT · NATURE</p>
+            <h3>Rajgir</h3>
+            <p>A historic town surrounded by scenic hills, known for its cultural and natural attractions.</p><button
+              class="read-more" data-place="rajgir" data-i18n="readMore">Discover place ↗</button>
+          </div>
+        </article>
+        <article class="destination-card" data-category="heritage" data-search="vaishali ancient republic history ashoka">
+          <div class="destination-art art-vaishali">
+            <img class="destination-photo" src="images/vaishali.jpg" alt="Ancient heritage monument at Vaishali, Bihar">
+        
+            <span class="art-number">04</span>
+            <span class="art-caption">WHERE HISTORY SPEAKS</span>
+          </div>
+          <div class="card-copy">
+            <p class="card-kicker">VAISHALI DISTRICT · HERITAGE</p>
+            <h3>Vaishali</h3>
+            <p>An important ancient settlement remembered for its links with early republican traditions and Buddhism.
+            </p><button class="read-more" data-place="vaishali" data-i18n="readMore">Discover place ↗</button>
+          </div>
+        </article>
+        </div>
+        <p class="empty-state" id="emptyState" hidden>No destinations match your search. Try another word or category.</p>
+        </section>
+        
+        <section class="culture-section section" id="culture">
+          <div class="culture-art">
+            <div class="madhubani-frame">
+              <div class="madhubani-sun">✺</div>
+              <div class="madhubani-fish">◉</div>
+              <div class="madhubani-leaf">❧</div>
+              <div class="madhubani-border">✦　✿　✦　✿　✦</div>
+            </div>
+          </div>
+          <div class="culture-copy">
+            <p class="eyebrow">02 / LIVING HERITAGE</p>
+            <h2 data-i18n="cultureTitle">A culture woven<br>with <em>colour.</em></h2>
+            <p data-i18n="cultureDescription">Bihar's identity lives in its art, festivals, food, music and the warmth of
+              its people. Every tradition carries a story from one generation to the next.</p>
+        
+            <div class="culture-list culture-cards">
+        
+              <article class="culture-card" data-culture="madhubani" tabindex="0" role="button"
+                aria-label="Learn about Madhubani Painting">
+                <span class="culture-card-icon">🎨</span>
+                <div>
+                  <strong>Madhubani Painting</strong>
+                  <small>Traditional folk art known for intricate patterns, nature and vibrant colours.</small>
+                </div>
+                <span class="culture-card-link">Explore more ↗</span>
+              </article>
+        
+              <article class="culture-card" data-culture="chhath" tabindex="0" role="button"
+                aria-label="Learn about Chhath Puja">
+                <span class="culture-card-icon">🌅</span>
+                <div>
+                  <strong>Chhath Puja</strong>
+                  <small>A major festival dedicated to the Sun, celebrated with devotion and traditional rituals.</small>
+                </div>
+                <span class="culture-card-link">Explore more ↗</span>
+              </article>
+        
+              <article class="culture-card" data-culture="cuisine" tabindex="0" role="button"
+                aria-label="Learn about Bihari Cuisine">
+                <span class="culture-card-icon">🍲</span>
+                <div>
+                  <strong>Bihari Cuisine</strong>
+                  <small>Discover regional favourites such as litti-chokha, thekua and sattu dishes.</small>
+                </div>
+                <span class="culture-card-link">Explore more ↗</span>
+              </article>
+        
+              <article class="culture-card" data-culture="bidesia" tabindex="0" role="button"
+                aria-label="Learn about Bidesia Folk Theatre">
+                <span class="culture-card-icon">🎭</span>
+                <div>
+                  <strong>Bidesia Folk Theatre</strong>
+                  <small>A traditional performance form associated with Bihar's folk culture.</small>
+                </div>
+                <span class="culture-card-link">Explore more ↗</span>
+              </article>
+        
+            </div>
+          </div>
+        </section>
+
+        <section class="section content-section gallery-section" id="gallery">
+              <div class="section-heading">
+                <div>
+          <p class="eyebrow">03 / VISUAL JOURNEY</p>
+          <h2 data-i18n="galleryTitle">See Bihar <em>closer.</em></h2>
+        </div>
+        <div class="slideshow-controls"><button class="round-btn" id="prevSlide"
+            aria-label="Previous image">←</button><button class="round-btn" id="nextSlide"
+            aria-label="Next image">→</button><button class="round-btn" id="autoSlide" aria-label="Start slideshow"
+            title="Play slideshow">▶</button></div>
+      </div>
+      <p class="section-note gallery-note">Select an illustration to open the gallery viewer. Use the arrows to browse.
+      </p>
+      <div class="gallery-grid" id="galleryGrid">
+      
+        <button class="gallery-tile gallery-large art-bodh" data-gallery="0" aria-label="Open Bodh Gaya photograph">
+          <img class="gallery-photo" src="images/bodh-gaya.jpg" alt="Mahabodhi Temple, Bodh Gaya">
+          <span>01 / BODH GAYA</span>
+        </button>
+      
+        <button class="gallery-tile art-nalanda" data-gallery="1" aria-label="Open Nalanda photograph">
+          <img class="gallery-photo" src="images/nalanda.jpg" alt="Ancient Nalanda University ruins">
+          <span>02 / NALANDA</span>
+        </button>
+      
+        <button class="gallery-tile art-rajgir" data-gallery="2" aria-label="Open Rajgir photograph">
+          <img class="gallery-photo" src="images/rajgir.jpg" alt="Rajgir hills, Bihar">
+          <span>03 / RAJGIR</span>
+        </button>
+      
+        <button class="gallery-tile art-vaishali" data-gallery="3" aria-label="Open Vaishali photograph">
+          <img class="gallery-photo" src="images/vaishali.jpg" alt="Historical monument at Vaishali">
+          <span>04 / VAISHALI</span>
+        </button>
+      
+      </div>
+      </section>
+
+    <section class="media-section section" id="media">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">04 / SOUND & MOTION</p>
+          <h2 data-i18n="mediaTitle">A richer way to <em>experience.</em></h2>
+        </div>
+        <p class="section-note">Add your own audio and video files to demonstrate multimedia playback.</p>
+      </div>
+      <div class="media-grid">
+        <div class="media-panel">
+          <div class="media-icon">♫</div>
+          <p class="card-kicker">AUDIO EXPERIENCE</p>
+          <h3>Listen to the journey.</h3>
+          <p>Choose an audio file from your computer to play a narration or background track.</p>
+          <label class="upload-button">Choose audio file <input type="file" id="audioUpload" accept="audio/*"></label>
+          <audio id="audioPlayer" controls preload="metadata">
+            <source src="media/bihar-intro.mp3" type="audio/mpeg">
+            Your browser does not support audio playback.
+          </audio>
+          <p class="media-status" id="audioStatus">No audio selected yet.</p>
+        </div>
+    
+        <div class="media-panel video-panel">
+          <div class="media-icon">▶</div>
+          <p class="card-kicker">BIHAR DESTINATIONS</p>
+          <h3>Explore Bihar through videos.</h3>
+          <p>Discover four remarkable destinations through these travel videos.</p>
+    
+          <div class="video-grid">
+    
+            <div class="video-card">
+              <h4>01 / Vaishali</h4>
+              <div class="video-frame">
+                <iframe src="https://www.youtube.com/embed/hR8pGv-vKNI" title="Vaishali travel video" allowfullscreen
+                  loading="lazy">
+                </iframe>
+              </div>
+            </div>
+    
+            <div class="video-card">
+              <h4>02 / Rajgir</h4>
+              <div class="video-frame">
+                <iframe src="https://www.youtube.com/embed/TD8PIAVOXVA" title="Rajgir travel video" allowfullscreen
+                  loading="lazy">
+                </iframe>
+              </div>
+            </div>
+    
+            <div class="video-card">
+              <h4>03 / Bodh Gaya</h4>
+              <div class="video-frame">
+                <iframe src="https://www.youtube.com/embed/QZgVu08UhYM" title="Bodh Gaya travel video" allowfullscreen
+                  loading="lazy">
+                </iframe>
+              </div>
+            </div>
+    
+            <div class="video-card">
+              <h4>04 / Nalanda</h4>
+              <div class="video-frame">
+                <iframe src="https://www.youtube.com/embed/O67m2k70JLA" title="Nalanda travel video" allowfullscreen
+                  loading="lazy">
+                </iframe>
+              </div>
+            </div>
+    
+          </div>
+        </div>
+    
+        <div class="media-panel">
+          <div class="media-icon">▶</div>
+          <p class="card-kicker">VIDEO EXPERIENCE</p>
+          <h3>Watch Bihar unfold.</h3>
+          <p>Choose a short travel video to play it directly inside this website.</p>
+
+          <label class="upload-button">
+            Choose video file
+            <input type="file" id="videoUpload" accept="video/*">
+          </label>
+
+          <video id="videoPlayer" controls playsinline></video>
+          <p class="media-status" id="videoStatus">No video selected yet.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="quiz-section section" id="quiz">
+      <div class="quiz-intro">
+        <p class="eyebrow">05 / TEST YOUR KNOWLEDGE</p>
+        <h2 data-i18n="quizTitle">How well do you<br>know <em>Bihar?</em></h2>
+        <p>Take this quick quiz and see what you have discovered.</p>
+        <div class="quiz-decoration">✳</div>
+      </div>
+      <div class="quiz-card" id="quizCard">
+        <div class="quiz-top"><span id="questionCount">QUESTION 1 / 5</span><span id="quizScore">SCORE: 0</span></div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <h3 id="questionText">Which place is associated with the enlightenment of Gautama Buddha?</h3>
+        <div class="answer-list" id="answerList"></div>
+        <p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p>
+        <button class="button button-primary quiz-next" id="quizNext" disabled>Next question →</button>
+      </div>
+    </section>
+
+    <section class="closing-cta section">
+      <p class="eyebrow">YOUR JOURNEY STARTS HERE</p>
+      <h2>Many stories.<br><em>One Bihar.</em></h2><a href="#top" class="button button-light">Back to the beginning
+        ↑</a>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="brand" href="#top"><span class="brand-mark">BE</span><span>Bihar<span
+          class="brand-light">Explorer</span></span></a>
+    <p>A student multimedia web-design project · 3IBCA504</p><span>Designed with curiosity in Bihar, India.</span>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+  <div class="modal" id="galleryModal" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+    <button class="modal-close" id="modalClose" aria-label="Close image viewer">×</button>
+    <button class="modal-arrow modal-prev" id="modalPrev" aria-label="Previous image">←</button>
+    <div class="modal-art" id="modalArt">
+      <img id="modalPhoto" src="" alt="">
+      <p id="modalCaption">Bodh Gaya</p>
+    </div>
+    <button class="modal-arrow modal-next" id="modalNext" aria-label="Next image">→</button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Culture Details Popup -->
+<div class="culture-modal" id="cultureModal" hidden>
+  <div class="culture-modal-box" role="dialog"
+       aria-modal="true" aria-labelledby="cultureModalTitle">
+
+    <button class="culture-modal-close" id="cultureModalClose"
+            type="button" aria-label="Close popup">
+      &times;
+    </button>
+
+    <div class="culture-modal-visual" id="cultureModalVisual">
+      <img id="cultureModalPhoto"
+           src="images/madhubani.jpg"
+           alt="Traditional Madhubani painting"
+           hidden>
+
+      <span id="cultureModalIcon">🎨</span>
+    </div>
+
+    <div class="culture-modal-content">
+      <span class="culture-modal-kicker">BIHAR CULTURE & HERITAGE</span>
+
+      <h2 id="cultureModalTitle">Madhubani Painting</h2>
+
+      <p id="cultureModalDescription"></p>
+
+      <div class="culture-modal-fact">
+        <strong>Did you know?</strong>
+        <p id="cultureModalFact"></p>
+      </div>
+    </div>
+
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
