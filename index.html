@@ -453,6 +453,52 @@
 
   </div>
 </div>
+
+<!-- Destination Details Popup -->
+<div class="place-modal" id="placeModal" hidden>
+  <div class="place-modal-box" role="dialog"
+       aria-modal="true" aria-labelledby="placeModalTitle">
+
+    <button class="place-modal-close" id="placeModalClose"
+            type="button" aria-label="Close popup">
+      &times;
+    </button>
+
+    <div class="place-modal-visual">
+      <img id="placeModalPhoto" src="" alt="">
+    </div>
+
+    <div class="place-modal-content">
+      <span class="place-modal-kicker">EXPLORE BIHAR</span>
+
+      <h2 id="placeModalTitle"></h2>
+
+      <p id="placeModalDescription"></p>
+
+      <div class="place-modal-fact">
+        <strong>Interesting Fact</strong>
+        <p id="placeModalFact"></p>
+      </div>
+
+      <div class="place-modal-info">
+        <strong>Best Time to Visit</strong>
+        <p id="placeModalBestTime"></p>
+      </div>
+
+      <div class="place-modal-info">
+        <strong>Nearby Attractions</strong>
+        <p id="placeModalAttractions"></p>
+      </div>
+
+      <button class="button button-primary"
+              id="placeReadAloud" type="button">
+        🔊 Read Aloud
+      </button>
+    </div>
+
+  </div>
+</div>
+
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="script.js"></script>
 </body>

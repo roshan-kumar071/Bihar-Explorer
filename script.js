@@ -258,10 +258,118 @@ function speak(text) {
   utterance.lang = $("#languageSelect").value === "hi" ? "hi-IN" : "en-IN";
   window.speechSynthesis.speak(utterance);
 }
-$$(".read-more").forEach(btn => btn.addEventListener("click", () => {
-  const place = destinations.find(item => item.id === btn.dataset.place);
-  if (place) { toast(place.name + ": " + place.description); speak(place.name + ". " + place.description); }
-}));
+
+/* Interactive Destination Details Popup */
+
+const placeDetails = {
+  bodh: {
+    fact: "The Mahabodhi Temple Complex is a UNESCO World Heritage Site.",
+    bestTime: "October to March, when the weather is generally cooler.",
+    attractions: "Mahabodhi Temple, Great Buddha Statue and the Bodhi Tree."
+  },
+  nalanda: {
+    fact: "Nalanda was one of the world's great ancient centres of learning.",
+    bestTime: "October to March, when the weather is generally cooler.",
+    attractions: "Nalanda Mahavihara ruins, Nalanda Archaeological Museum and Hiuen Tsang Memorial Hall."
+  },
+  rajgir: {
+    fact: "Rajgir has historical connections with both Buddhism and Jainism.",
+    bestTime: "October to March, when the weather is generally cooler.",
+    attractions: "Vishwa Shanti Stupa, Venu Vana and Rajgir hills."
+  },
+  vaishali: {
+    fact: "Vaishali is remembered for its ancient republican traditions and connections with Buddhism and Jainism.",
+    bestTime: "October to March, when the weather is generally cooler.",
+    attractions: "Ashokan Pillar, Buddha Stupa and Vaishali Museum."
+  }
+};
+
+const placeModal = document.querySelector("#placeModal");
+
+if (placeModal) {
+  const modalTitle = document.querySelector("#placeModalTitle");
+  const modalPhoto = document.querySelector("#placeModalPhoto");
+  const modalDescription = document.querySelector("#placeModalDescription");
+  const modalFact = document.querySelector("#placeModalFact");
+  const modalBestTime = document.querySelector("#placeModalBestTime");
+  const modalAttractions = document.querySelector("#placeModalAttractions");
+  const modalClose = document.querySelector("#placeModalClose");
+  const readAloudButton = document.querySelector("#placeReadAloud");
+
+  let previousPlaceButton = null;
+  let currentPlaceText = "";
+
+  function openPlaceModal(button) {
+    const place = destinations.find(
+      item => item.id === button.dataset.place
+    );
+
+    const details = placeDetails[button.dataset.place];
+
+    if (!place || !details) return;
+
+    previousPlaceButton = button;
+
+    modalTitle.textContent = place.name;
+    modalPhoto.src = place.image;
+    modalPhoto.alt = place.name + " in Bihar";
+    modalDescription.textContent = place.description;
+    modalFact.textContent = details.fact;
+    modalBestTime.textContent = details.bestTime;
+    modalAttractions.textContent = details.attractions;
+
+    currentPlaceText =
+      place.name + ". " +
+      place.description + " " +
+      "Interesting fact: " + details.fact + " " +
+      "Best time to visit: " + details.bestTime + " " +
+      "Nearby attractions: " + details.attractions;
+
+    placeModal.hidden = false;
+    document.body.style.overflow = "hidden";
+
+    modalClose.focus();
+  }
+
+  function closePlaceModal() {
+    placeModal.hidden = true;
+    document.body.style.overflow = "";
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+
+    if (previousPlaceButton) {
+      previousPlaceButton.focus();
+    }
+  }
+
+  document.querySelectorAll(".read-more").forEach(button => {
+    button.addEventListener("click", () => {
+      openPlaceModal(button);
+    });
+  });
+
+  modalClose.addEventListener("click", closePlaceModal);
+
+  placeModal.addEventListener("click", event => {
+    if (event.target === placeModal) {
+      closePlaceModal();
+    }
+  });
+
+  readAloudButton.addEventListener("click", () => {
+    if (currentPlaceText) {
+      speak(currentPlaceText);
+    }
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !placeModal.hidden) {
+      closePlaceModal();
+    }
+  });
+}
 
 // 13. Interactive quiz
 const questions = [
