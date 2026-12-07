@@ -602,3 +602,40 @@ if (mapElement && typeof L !== "undefined") {
             `);
     });
 }
+
+const historyTimeline = document.getElementById("historyTimeline");
+
+if (historyTimeline) {
+    const timelineButtons = historyTimeline.querySelectorAll(".timeline-trigger");
+
+    timelineButtons.forEach(button => {
+        button.addEventListener("click", () => {
+            const detailId = button.getAttribute("aria-controls");
+            const detail = document.getElementById(detailId);
+
+            const isExpanded =
+                button.getAttribute("aria-expanded") === "true";
+
+            timelineButtons.forEach(otherButton => {
+                const otherId = otherButton.getAttribute("aria-controls");
+                const otherDetail = document.getElementById(otherId);
+
+                otherButton.setAttribute("aria-expanded", "false");
+                otherDetail.hidden = true;
+
+                const otherToggle =
+                    otherButton.querySelector(".timeline-toggle");
+
+                otherToggle.textContent = "Explore this period ↗";
+            });
+
+            if (!isExpanded) {
+                button.setAttribute("aria-expanded", "true");
+                detail.hidden = false;
+
+                const toggle = button.querySelector(".timeline-toggle");
+                toggle.textContent = "Close this period ↑";
+            }
+        });
+    });
+}
