@@ -1004,8 +1004,11 @@ video {
 .site-footer {
     padding: 30px 8%;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
+    text-align: center;
+    flex-wrap: wrap;
     gap: 20px;
     background: var(--paper);
     font-size: .7rem;
@@ -1282,7 +1285,7 @@ video {
 
     .site-footer {
         flex-direction: column;
-        align-items: flex-start
+        align-items: center;
     }
 
     .modal {
