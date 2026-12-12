@@ -2133,3 +2133,17 @@ video {
         padding: 0 19px 20px;
     }
 }
+
+/* Main Bihar Culture Photograph */
+.culture-art {
+    height: 400px;
+    overflow: hidden;
+    border-radius: 48% 48% 4px 4px / 25% 25% 4px 4px;
+}
+
+.culture-art img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
