@@ -4,9 +4,11 @@ Technologies: HTML5, CSS3, JavaScript
 
 HOW TO RUN
 1. Extract the Bihar-Explorer folder.
-2. Open index.html in Google Chrome or Firefox.
-3. For the best editing experience, open the folder in Visual Studio Code.
-4. You do not need a server or database for this version.
+2. Open index.html to view the Practical Presentation.
+3. Select “Explore Bihar Explorer” to open the main website (index01.html).
+4. You can also open index01.html directly in Google Chrome or Firefox.
+5. For the best editing experience, open the folder in Visual Studio Code.
+6. You do not need a server or database for this version.
 
 INTERACTIVE FEATURES INCLUDED
 1. Responsive navigation menu
@@ -38,7 +40,10 @@ IMPORTANT NOTES
 - Test all controls in the browser before faculty demonstration.
 
 PROJECT FILES
-index.html — page structure
-style.css  — design and responsive layout
-script.js  — interactive features
-assets/    — place your own media files here
+index.html   — Practical Presentation / GitHub Pages entry page
+index01.html — Main Bihar Explorer website
+practical.css — Practical Presentation styling
+style.css    — Main website design and responsive layout
+script.js    — Main website interactive features
+images/      — Project images
+media/       — Audio files
