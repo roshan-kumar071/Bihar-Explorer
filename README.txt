@@ -1,6 +1,7 @@
 BIHAR EXPLORER — Multimedia Systems Mini Project
 Course: 3IBCA504
 Technologies: HTML5, CSS3, JavaScript
+🌐 Live Demo: ▶ https://bihar-explorer-web.vercel.app/
 
 HOW TO RUN
 1. Extract the Bihar-Explorer folder.
